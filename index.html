@@ -92,7 +92,7 @@
         let button = document.createElement("button")
         button.innerHTML = "nice"
       
-      const texture = new THREE.CanvasTexture(button);
+      const texture = new THREE.HTMLTexture(button);
       const geometry = new THREE.PlaneGeometry(1, 0.2);
       const material = new THREE.MeshStandardMaterial({ map: texture });
       const mesh = new THREE.Mesh(geometry, material);
