@@ -12,7 +12,9 @@
     </style>
   </head>
   <body>
-    
+    <canvas content = "drawable">
+      <div id = "test" drawable> <button> PLAY </button> </div>
+    </canvas>
     
     <script type="importmap"> {
         "imports": {
@@ -91,7 +93,7 @@
       // Screen
       // Create a canvas element
       function create_button(a, x, y) {
-        let button = 
+        let button = document.getElementById("test"):
       
         const texture = new THREE.HTMLTexture(button);
         const geometry = new THREE.PlaneGeometry(1, 0.2);
