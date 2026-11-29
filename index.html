@@ -9,10 +9,16 @@
         margin: 0;
         overflow: hidden;
       }
+
+      #start_screen {
+        width: 300px; 
+        height: 300px;
+        background_color: red;
+      }
     </style>
   </head>
   <body>
-    <button id = "test"> PLAY </button>
+    <button id = "start_screen"> PLAY </button>
 
     <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
 <script>
@@ -97,13 +103,12 @@
       });
 
       // Screen
-        let buttonnice = document.getElementById("test");
+      let start_screen = document.getElementById("start_screen");
         
-        let mesh = new HTMLMesh(buttonnice);
-        mesh.position.set(0, 0, -.5);
-        mesh.scale.setScalar(5);
-        
-        camera.add(mesh);
+      let mesh = new HTMLMesh(start_screen);
+      mesh.position.set(0, 0, -.5);
+      mesh.scale.setScalar(1);
+      camera.add(mesh);
 
       // Controller position
       const right_controller_position = new THREE.Vector3();
