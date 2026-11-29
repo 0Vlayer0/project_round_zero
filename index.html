@@ -28,6 +28,7 @@
       import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       import { ARButton } from 'three/addons/webxr/ARButton.js';
       import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
+      import { HTMLMesh } from "three/addons/interactive/HTMLMesh.js";
       
       // Scene
       const scene = new THREE.Scene();
@@ -94,13 +95,9 @@
       // Create a canvas element
       function create_button(a, x, y) {
         let button = document.getElementById("test");
-      
-        const texture = new THREE.HTMLTexture(button);
-        const geometry = new THREE.PlaneGeometry(1, 0.2);
-        const material = new THREE.MeshStandardMaterial({ map: texture });
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.position.set(x, y, -1)
-        mesh.position.z = -1;
+
+        mesh = new THREE.HTMLMesh(button);
+        
         scene.add(mesh);
       }
 
