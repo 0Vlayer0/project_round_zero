@@ -12,9 +12,7 @@
     </style>
   </head>
   <body>
-    <canvas content = "drawable">
-      <div id = "test" drawable> <button> PLAY </button> </div>
-    </canvas>
+    <div id = "test"> <button> PLAY </button> </div>
 
     <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
 <script>
@@ -102,8 +100,7 @@
       function create_button(a, x, y) {
         let button = document.getElementById("test");
 
-        mesh = new THREE.HTMLMesh(button);
-        
+        let mesh = new THREE.HTMLMesh(button);
         scene.add(mesh);
       }
 
