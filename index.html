@@ -96,18 +96,13 @@
       });
 
       // Screen
-      // Create a canvas element
-      function create_button(a, x, y) {
         let buttonnice = document.getElementById("test");
         
         let mesh = new HTMLMesh(buttonnice);
         mesh.position.set(0, 0, -0.1);
         mesh.scale.setScalar(2);
         
-        scene.add(mesh);
-      }
-
-      create_button("nicez", 0, .5)
+        camera.add(mesh);
 
       // Controller position
       const right_controller_position = new THREE.Vector3();
