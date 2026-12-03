@@ -22,7 +22,7 @@
       #start_screen {
         width: 1000px; 
         height: 1000px;
-        background_color: black;
+        background_color: #2e2e2e;
         color: white;
       }
     </style>
@@ -41,8 +41,6 @@
     </script>
     
     <script type="module">
-      document.addEventListener("DOMContentLoaded", () => {
-      
       import * as THREE from 'three';
       import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       import { ARButton } from 'three/addons/webxr/ARButton.js';
@@ -129,8 +127,6 @@
           renderer.render(scene, camera);
       }
       renderer.setAnimationLoop(animate);
-
-      });
     </script>
   </body>
 </html>
