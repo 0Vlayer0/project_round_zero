@@ -91,21 +91,16 @@
 
       // Hands
       const right_hand = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: 0x251A6B}))
-      right_controller.add(right_hand)
       const left_hand = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: 0x9C510F}))
-      left_controller.add(left_hand)
-      
-      // Gun
-      const loader = new GLTFLoader();
-      
-      loader.load('gun.glb', (gltf) => {
-          const gun = gltf.scene;
-          gun.scale.setScalar(0.0025);
-          gun.position.set(0, 0, -0.3);
-          gun.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
-          scene.add(gun)
-      });
-      
+
+      // Screen
+      let start_screen = new HTMLMesh(document.getElementById("start_screen"));
+      start_screen.position.set(0, 0, -1.5);
+      start_screen.scale.setScalar(1);
+      camera.add(start_screen);
+
+      setTimeout(() => {camera.remove(start_screen)}, 1000);
+
       // Resize
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -113,17 +108,10 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      // Screen
-      let start_screen = document.getElementById("start_screen");
-        
-      let mesh = new HTMLMesh(start_screen);
-      mesh.position.set(0, 0, -1.5);
-      mesh.scale.setScalar(1);
-      camera.add(mesh);
-
       // Controller position
       const right_controller_position = new THREE.Vector3();
-      const left_controller_position = new THREE.Vector3()
+      const left_controller_position = new THREE.Vector3();
+      
       // Animation
       function animate() {
           right_controller.getWorldPosition(right_controller_position);
